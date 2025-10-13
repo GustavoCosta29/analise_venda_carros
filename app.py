@@ -16,6 +16,15 @@ if hist_button:
 scatter_button = st.button('Exibir Gráfico de Dispersão de Quilometragem vs Preço')
 
 if scatter_button:
-    fig = px.scatter(car_data, x="odometer", y="price", title='Quilometragem vs Preço')
+    # Adicionamos 'color="condition"' para colorir os pontos com base no estado do carro.
+    # O título ajustado para refletir a nova variável.
+    fig = px.scatter(
+        car_data,
+        x="odometer", 
+        y="price", 
+        color="condition",  # Colore os pontos de acordo com a condição do carro
+        title='Quilometragem vs Preço por Estado do Carro'
+    )
+    
     st.plotly_chart(fig, use_container_width=True)
-    st.write("Gráfico de dispersão para o conjunto de dados de anúncios de vendas de carros")
+    st.write("Gráfico de dispersão para o conjunto de dados de anúncios de vendas de carros, colorido por estado do veículo.")
